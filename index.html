@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хостинг — Сучасна хмарна інфраструктура</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #f8fafc;
+            /* Глибокий преміальний технологічний фон на весь екран */
+            background: radial-gradient(circle at 15% 20%, #1e3a8a 0%, #0f172a 45%, #020617 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.7;
+        }
+        /* Верхня навігаційна панель на всю ширину */
+        header {
+            width: 100%;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(10px);
+        }
+        .brand {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #38bdf8;
+            text-transform: uppercase;
+        }
+        .status {
+            font-size: 14px;
+            color: #94a3b8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #22c55e;
+        }
+        /* Широкий горизонтальний контейнер (90% ширини екрана) */
+        .horizontal-main {
+            width: 90%;
+            max-width: 1500px;
+            margin: auto;
+            padding: 50px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+        }
+        .text-side {
+            flex: 1.15;
+        }
+        .image-side {
+            flex: 0.85;
+        }
+        h1 {
+            font-size: 56px;
+            margin: 0 0 20px 0;
+            font-weight: 800;
+            background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.15;
+        }
+        p {
+            font-size: 18px;
+            color: #cbd5e1;
+            margin-bottom: 22px;
+        }
+        ul {
+            font-size: 18px;
+            margin: 25px 0 40px 0;
+            padding-left: 24px;
+            color: #e2e8f0;
+        }
+        li {
+            margin-bottom: 12px;
+        }
+        li::marker {
+            color: #38bdf8;
+        }
+        /* Кнопка-посилання */
+        .btn-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .btn-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(14, 165, 233, 0.55);
+        }
+        /* Оформлення фотографії справа */
+        .photo-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            cursor: zoom-in;
+            transition: transform 0.3s ease;
+        }
+        .photo-wrapper:hover {
+            transform: scale(1.02);
+        }
+        .photo-wrapper img {
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+            display: block;
+        }
+        .zoom-hint {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            background: rgba(2, 6, 23, 0.75);
+            color: #e2e8f0;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* Повноекранне відкриття фото (Лайтбокс) при натисканні */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.92);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            cursor: zoom-out;
+        }
+        .lightbox:target {
+            display: flex;
+        }
+        .lightbox img {
+            max-width: 92%;
+            max-height: 90vh;
+            border-radius: 14px;
+            box-shadow: 0 0 50px rgba(56, 189, 248, 0.25);
+        }
+        .close-lightbox {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 36px;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        /* Адаптація для маленьких екранів телефонів */
+        @media (max-width: 900px) {
+            .horizontal-main {
+                flex-direction: column;
+                padding: 35px 0;
+            }
+            h1 {
+                font-size: 40px;
+            }
+            .photo-wrapper img {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">CloudHost Pro</div>
+        <div class="status"><span class="dot"></span> Сервери працюють стабільно (99.99%)</div>
+    </header>
+
+    <main class="horizontal-main">
+        <!-- Ліва горизонтальна частина з текстом -->
+        <div class="text-side">
+            <h1>Хостинг</h1>
+
+            <p>
+                Хостинг — це високотехнологічна платформа для розміщення вебсайтів, застосунків і баз даних на потужних серверах із цілодобовим підключенням до швидкісних магістралей Інтернету.
+            </p>
+
+            <p>
+                Сучасна інфраструктура на базі NVMe-накопичувачів гарантує миттєве відкриття сторінок для ваших відвідувачів та надійний захист даних:
+            </p>
+
+            <ul>
+                <li><strong>Віртуальний хостинг</strong> — швидкий старт для лендінгів, блогів та корпоративних сайтів.</li>
+                <li><strong>VPS / VDS сервери</strong> — виділені віртуальні потужності з повним root-доступом.</li>
+                <li><strong>Виділені сервери</strong> — максимальна продуктивність фізичного обладнання без сусідів.</li>
+                <li><strong>Хмарний хостинг</strong> — автоматичне масштабування ресурсів під будь-які навантаження.</li>
+            </ul>
+
+            <a href="https://google.com" target="_blank" class="btn-link">Обрати сервер</a>
+        </div>
+
+        <!-- Права горизонтальна частина з фото (натисніть, щоб відкрити) -->
+        <div class="image-side">
+            <a href="#open-photo" class="photo-wrapper"
+                <img src="https://www.google.com/imgres?q=%D1%84%D0%BE%D1%82%D0%BE%20%D1%85%D0%BE%D1%81%D1%82%D0%B8%D0%BD%D0%B3&imgurl=https%3A%2F%2Fhoroshop.ua%2Fcontent%2Fimages%2F5%2Fwhat-is-hosting-78305722899682.png&imgrefurl=https%3A%2F%2Fhoroshop.ua%2Fru%2Fblog%2Fwhat-is-hosting%2F&docid=YxnztThcaBDB4M&tbnid=zAymm0T54KLPzM&vet=12ahUKEwiduIyW27aYAxWfUlUIHb9yKKAQnPAOegQIfhAA..i&w=1200&h=800&hcb=2&ved=2ahUKEwiduIyW27aYAxWfUlUIHb9yKKAQnPAOegQIfhAA" 
+                     onerror="this.onerror=null; this.src='https://picsum.photos';" 
+                     alt="Сучасний дата-центр хостингу">
+                <span class="zoom-hint">🔍 Натисніть, щоб збільшити</span>
+            </a>
+        </div>
+    </main>
+
+    <!-- Повноекранне вікно перегляду фото -->
+    <a href="#" id="open-photo" class="lightbox" title="Натисніть будь-де, щоб закрити">
+        <span class="close-lightbox">&times;</span>
+        <img src="https://pexels.com" 
+             onerror="this.onerror=null; this.src='https://picsum.photos';" 
+             alt="Серверна інфраструктура у повному розмірі">
+    </a>
+
+</body>
+</html>
